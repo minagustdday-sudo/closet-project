@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Virtual Closet</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <h1>Virtual Closet</h1>
+    <div class="app">
+        <div class="panel">
+        <div class="mannequin">
+            <div class="head"></div>
+            <div class="body"></div>
+            <div class="legs"></div>
+            <img id="bottom" class="slot" alt="">
+            <img id="top" class="slot" alt="">
+            <img id="shoes" class="slot" alt="">
+            <img id="accessory" class="slot" alt="">
+        </div>
+        <button id="judge">Judge my fit</button>
+        <p id="message"></p>
+        <input id="outfitName" placeholder="Outfit name">
+        <button id="save">Save Outfit</button>
+        <div id="outfits"></div>
+    </div>
+
+    <div class="panel">
+        <h2>Coins: <span id="coins"></span></h2>
+        <input id="search" placeholder="Type an item name">
+        <div  id="tagButtons">
+            <button class="tagButt" data-tag="all">all</button>
+            <button class="tagButt" data-tag="shirts">shirts</button>
+            <button class="tagButt" data-tag="black">black</button>
+            <button class="tagButt" data-tag="pants">pants</button>
+            <button class="tagButt" data-tag="shorts">shorts</button>
+            <button class="tagButt" data-tag="shoes">shoes</button>
+            <button class="tagButt" data-tag="accessory">accessories</button>
+        </div>
+        <div id="shop"></div>
+    </div>
+    </div>
+</div>
+</body>
+</html>
