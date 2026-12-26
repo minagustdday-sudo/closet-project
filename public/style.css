@@ -1,0 +1,135 @@
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #fff5f8;
+    text-align: center;
+}
+
+.app{
+    display:flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.panel{
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    width: 380px;
+}
+
+.mannequin{
+    position: relative;
+    width: 240px;
+    height: 430px;
+    margin: 0 auto 10px;
+}
+
+.head, .body, .legs{
+    position: absolute;
+    background: #e8ddd5;
+}
+
+.head{
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    left: 85px;
+    top: 20px;
+}
+
+.body{
+    width:110px;
+    height: 140px;
+    border-radius: 30px;
+    left: 65px;
+    top: 95px;
+}
+
+.legs{
+    width: 80px;
+    height: 180px;
+    left: 80px;
+    top:230px;
+}
+
+.slot{
+    position: absolute;
+    display: none;
+}
+
+#accessory {
+    width: 70px;
+    left: 85px;
+    top: 5px;
+}
+
+#top{
+    width: 150px;
+    left: 45px;
+    top: 90px;
+}
+
+#bottom{
+    width: 140px;
+    left: 50px;
+    top: 220px;
+}
+
+#shoes{
+    width: 90px;
+    left: 75px;
+    top: 345px;
+}
+
+#tagButtons{
+    margin: 10px 0;
+}
+
+.tagButt{
+background: #ffeaf1;
+font-size: 12px;
+padding: 6px 10px;
+}
+
+.tagButt:active{
+    background: #ff9ec0;
+    color:white;
+}
+
+#shop {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+    margin-top:10px;
+}
+
+.card{
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 10px;
+    font-size: 13px;
+}
+
+.card img{
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+}
+
+button, input{
+    padding: 8px;
+    margin: 3px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+button{
+    cursor: pointer;
+    background: #ffd9e6;
+}
+
+.picture{
+    background: white;
+    border:none;
+}
