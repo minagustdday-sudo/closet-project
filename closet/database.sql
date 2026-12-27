@@ -58,7 +58,7 @@ INSERT INTO users(username) VALUES ('Player');
   ('Oxford Shoes', 'shoes', 'dark_academia', 'brown', 0, 'images/oxford_shoes.png', 'shoes,brown shoes,shoes'),
   ('Sneakers', 'shoes', 'streetwear', 'white', 80, 'images/sneakers.png', 'shoes,white shoes, shoes'),
   ('Ballet Heels', 'shoes', 'coquette', 'pink', 90, 'images/ballet_heels.png', 'shoes,pink shoes,shoes'),
-  ('Go-Go Boote', 'shoes', 'retro', 'orange', 90, 'images/go_go_boots.png', 'shoes,orange shoes, shoes'),
+  ('Go-Go Boots', 'shoes', 'retro', 'orange', 90, 'images/go_go_boots.png', 'shoes,orange shoes, shoes'),
   ('Pink Bow', 'accessory', 'coquette', 'pink', 0, 'images/pink_bow.png', 'accessories,pink accessory,accessory'),
   ('Reading Glasses', 'accessory', 'dark_academia', 'black','50', 'images/reading_glasses.png','accessories,black accessory,accessory'),
   ('Street Cap','accessory','streetwear','black',40,'images/street_cap.png','accessories,black accessory,accessory'),
