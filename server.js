@@ -29,6 +29,25 @@ res.json({
 });
 });
 
+postMessage("/buy", async function(req, res){
+    const id=req.body.item_id;
+    const itemResult=await db.query("SELECT price FROM items WHERE item_id = ?", [id]);
+    const ownedResult = await db.query("SELECT * FROM user_items WHERE user_id = 1 AND item_id = ?", [id]);
+    if(itemResult[0].length === 0|| ownedResult[0].length > 0){
+        res.json({message: "You can't buy thatttt"});
+        return;
+    }
+    const price = itemResult[0][0].price;
+    const updateResult=await db.query("UPDATE users SET coins = coins - ? WHERE user_id = 1 AND coins >= ?",[price, price]);
+    if(updateResult[0].affectedRows===0){
+        res.json({message: "not enough coins-y!"});
+        return;
+    }
+    await db.query("INSERT INTO user_items (user_id, item_id) VALUES (1, ?)", [id]);
+    res.json({message: "Bought it!!!"});
+});
+
+
 app.listen(3000, function() {
     console.log("Open http://localhost:3000 in your browser");
 });

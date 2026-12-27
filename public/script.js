@@ -61,7 +61,12 @@ function showShop() {
         if(owned.includes(item.item_id)){
             card.append("owned");
         }else{
-            card.append("Price: "+ item.price);
+            const buyButt = document.createElement("button");
+            buyButt.textContent = "But " + item.price;
+            buyButt.onclick = async function(){
+                message.textContent= await send("/buy", {item_id: item.item_id});
+            };
+            card.appencChild(buyButt);
         }
         shop.appendChild(card);
     }
@@ -88,3 +93,14 @@ for(let i=0; i< tagButtons.length; i++){
 }
 
 load();
+
+async function send(url, body) {
+    const response = await fetch(url, {
+        method:"POST",
+        headers:{"Content-Type": "application/json"},
+        body: JSON.stringify(body)
+    });
+    const data = await response.json();
+    await load();
+    return data.message;
+}
