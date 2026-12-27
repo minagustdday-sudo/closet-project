@@ -41,6 +41,32 @@ function showShop() {
         const picture =document.createElement("button");
         picture.className= "picture";
         const img = document.createElement("img");
-    }
+        img.src = item.image_url;
+        img.alt = item.name;
+        picture.appendChild(img);
+        picture.onclick = function (){
+            wear(item);
+        };
+        card.appendChild(picture);
+        card.appendChild(document.createElement("br"));
+        card.append(item.name);
+        card.appendChild(document.createElement("br"));
 
+        if(owned.includes(item.item_id)){
+            card.append("owned");
+        }else{
+            card.append("Price: "+ item.price);
+        }
+        shop.appendChild(card);
+    }
 }
+search.oninput = function(){
+    showShop();
+    const text = search.value.toLowerCase();
+    for(let i=0; i<items.length;i++){
+        if(items[i].name.toLowerCase()===text){
+            wear(items[i]);
+        }
+    }
+};
+load();
