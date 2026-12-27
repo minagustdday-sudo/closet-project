@@ -36,6 +36,12 @@ function showShop() {
         if(!item.name.toLowerCase().includes(text)){
             continue;
         }
+        if (selectedTag != "all"){
+            const itemTags = item.tags.toLowerCase();
+            if(!itemTags.includes(selectedTag)){
+                continue;
+            }
+        }
         const card =document.createElement("div");
         card.className= "card";
         const picture =document.createElement("button");
@@ -69,4 +75,16 @@ search.oninput = function(){
         }
     }
 };
+const tagButtons = document.getElementsByClassName("tagButt");
+for(let i=0; i< tagButtons.length; i++){
+    tagButtons[i].onclick = function(){
+        selectedTag = this.getAttribute("data-tag");
+        for(let j=0; j<tagButtons.length; j++){
+            tagButtons[j].classList.remove("active");
+        }
+        this.classList.add("active");
+        showShop();
+    };
+}
+
 load();
