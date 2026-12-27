@@ -1,3 +1,4 @@
+const rewarded = [];
 const express = require("express");
 const mysql = require("mysql2/promise");
 const app= express();
@@ -47,6 +48,15 @@ postMessage("/buy", async function(req, res){
     res.json({message: "Bought it!!!"});
 });
 
+app.post("/reward", async function(req,res){
+    if(rewarded.includes(req.body.combo)){
+        res.json({message: "no bonus,you already wore this one"});
+        return;
+    }
+    rewarded.push(req.body.combo);
+    await db.query("UPDATE users SET coins= coins + 50 WHERE user_id =1");
+    res.json({message: "+50 coins!"});
+});
 
 app.listen(3000, function() {
     console.log("Open http://localhost:3000 in your browser");
