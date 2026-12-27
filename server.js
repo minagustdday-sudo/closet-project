@@ -7,8 +7,9 @@ app.use(express.static("public"));
 const db = mysql.createPool({
     host: "localhost",
     user: "root",
-    password:"",
-    database: "closet"
+    password:"1234",
+    database: "closet",
+    allowPublicKeyRetrieval:true
 });
 
 app.get("/data", async function(req,res){

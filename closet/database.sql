@@ -4,7 +4,7 @@ USE closet;
 CREATE TABLE users(
     user_id INT AUTO_INCREMENT PRIMARY KEY,
     username VARCHAR(50),
-    coins INT DEFAULT 500,
+    coins INT DEFAULT 500
 );
 
 CREATE TABLE items(
