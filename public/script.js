@@ -15,6 +15,61 @@ async function load(){
     outfits = data.outfits;
     document.getElementById("coins").textContent = data.user.coins;
     showShop();
+    showOutfits();
+    function findItemById(id){
+        for(let i=0;i<items.length;i++){
+            if(items[i].item_id===id){
+                return items[i];
+            }
+        }
+        return null;
+    }
+  function showOutfits(){
+    const list = document.getElementById("outfits");
+    list.innerHTML="";
+    const done=[];
+    for(let i=0; i<outfits.length;i++){
+        const row=outfits[i];
+        if(done.includes(row.outfit_id)){
+            continue;
+        }
+        done.push(row.outfit_id);
+        const button =document.createElement("button");
+        button.textContent = row.outfit_name + " (" + row.score + ")";
+        button.onclick=function(){
+            for(let j=0;j<outfits.length;j++){
+                if(outfits[j].outfit_id===row.outfit_id){
+                    const item= findItemById(outfits[j].item_id);
+                    if(item){
+                        wear(item);
+                    }
+                }
+            }
+            score=row.score;
+        };
+        list.appendChild(button);
+    }
+  }
+    async function save(){
+        if(!ready()){
+            return;
+        }
+        if(score===null){
+            message.textContent= "Judge your fit before saving!";
+            return;
+        }
+        const nameInput=document.getElementById("outfitName").value;
+        const resultText=await send("/save", {
+            name: nameInput || "My Fit",
+            top: worn.top.item_id,
+            bottom: worn.bottom.item_id,
+            shoes: worn.shoes.item_id,
+            accessory: worn.accessory.item_id,
+            score: score        
+        });
+        message.textContent=resultText;
+    }
+document.getElementById("save").onclick=save;
 }
 
 function wear(item){
@@ -62,11 +117,11 @@ function showShop() {
             card.append("owned");
         }else{
             const buyButt = document.createElement("button");
-            buyButt.textContent = "But " + item.price;
+            buyButt.textContent = "Buy " + item.price;
             buyButt.onclick = async function(){
                 message.textContent= await send("/buy", {item_id: item.item_id});
             };
-            card.appencChild(buyButt);
+            card.appendChild(buyButt);
         }
         shop.appendChild(card);
     }
@@ -110,6 +165,10 @@ function ready(){
         const slot=slots[i];
         if(!worn[slot]){
             message.textContent = "you should dress it ALL up (all 4 slots)";
+            return false;
+        }
+        if(!owned.includes(worn[slot].item_id)){
+            message.textContent = "Buy " + worn[slot].name+ " first!";
             return false;
         }
     }
@@ -165,11 +224,11 @@ if(score>=80){
         ids.push(pieces[i].item_id);
     }
     const combo=ids.join("-");
-    text="another day another slay. you go diva!"+ await send("/reward", {combo: combo});
+    text="another day another slay. you go diva! "+ await send("/reward", {combo: combo});
 }else if(score>=50){
     text="cute, but you KNOW you can do better.";
 }else{
-    text= "Did you get dressed in the dark...during and earthquake..?";
+    text= "Did you get dressed in the dark...during an earthquake..?";
 }
 message.textContent= "Score: "+score+ "/100. "+ text;
 }

@@ -7,7 +7,7 @@ app.use(express.static("public"));
 const db = mysql.createPool({
     host: "localhost",
     user: "root",
-    password:"YOUR_PASSWORD",
+    password:"",
     database: "closet"
 });
 
@@ -15,7 +15,7 @@ app.get("/data", async function(req,res){
 const userResult = await db.query("SELECT * FROM users WHERE user_id = 1");
 const itemsResult = await db.query("SELECT * FROM items");
 const ownedResult= await db.query("SELECT item_id FROM user_items WHERE user_id = 1");
-const outfitResult = await db.query("SELECT * o.outfit_id, o.outfit_name, o.score, i.item_id, i.category FROM outfits o JOIN items i ON i.item_id IN (o.top_id, o.bottom_id, o.shoes_id, o.accessory_id) WHERE o.user_id = 1");
+const outfitResult = await db.query("SELECT o.outfit_id, o.outfit_name, o.score, i.item_id, i.category FROM outfits o JOIN items i ON i.item_id IN (o.top_id, o.bottom_id, o.shoes_id, o.accessory_id) WHERE o.user_id = 1");
 const ownedIds = [];
 const ownedRows = ownedResult[0];
 for(let i = 0; i<ownedRows.length;i++){
@@ -26,11 +26,11 @@ res.json({
     user: userResult[0][0],
     items: itemsResult[0],
     owned: ownedIds,
-    outfits: outfitsResult[0]
+    outfits: outfitResult[0]
 });
 });
 
-postMessage("/buy", async function(req, res){
+app.post("/buy", async function(req, res){
     const id=req.body.item_id;
     const itemResult=await db.query("SELECT price FROM items WHERE item_id = ?", [id]);
     const ownedResult = await db.query("SELECT * FROM user_items WHERE user_id = 1 AND item_id = ?", [id]);
@@ -56,6 +56,12 @@ app.post("/reward", async function(req,res){
     rewarded.push(req.body.combo);
     await db.query("UPDATE users SET coins= coins + 50 WHERE user_id =1");
     res.json({message: "+50 coins!"});
+});
+
+app.post("/save", async function(req,res){
+    const o= req.body;
+    await db.query("INSERT INTO outfits(user_id, outfit_name, top_id, bottom_id, shoes_id,accessory_id, score) VALUES (1, ?, ?, ?, ?, ?, ?)", [o.name,o.top,o.bottom,o.shoes,o.accessory,o.score]);
+    res.json({message: "outfit SAVED."});
 });
 
 app.listen(3000, function() {
