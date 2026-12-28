@@ -4,11 +4,12 @@ let outfits = [];
 let worn = {};
 let score = null;
 let selectedTag="all";
+let userId= localStorage.getItem("user_id") || 1;
 const slots = ["top", "bottom", "shoes", "accessory"];
 const search = document.getElementById("search");
 const message = document.getElementById("message");
 async function load(){
-    const response = await fetch("/data");
+    const response = await fetch("/data?user_id="+userId);
     const data= await response.json();
     items = data.items;
     owned = data.owned;
@@ -147,13 +148,27 @@ for(let i=0; i< tagButtons.length; i++){
     };
 }
 
+async function login(username){
+    const response = await fetch("/login", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({username: username})
+    });
+    const data= await response.json();
+    userId = data.user.user_id;
+    localStorage.setItem("user_id", userId);
+    worn= {};
+    score= null;
+    await load();
+}
+
 load();
 
 async function send(url, body) {
     const response = await fetch(url, {
         method:"POST",
         headers:{"Content-Type": "application/json"},
-        body: JSON.stringify(body)
+        body: JSON.stringify({...body, user_id: userId})
     });
     const data = await response.json();
     await load();
