@@ -5,10 +5,12 @@ const app= express();
 app.use(express.json());
 app.use(express.static("public"));
 const db = mysql.createPool({
-    host: "localhost",
-    user: "root",
-    password:"1234",
-    database: "closet",
+    host: process.env.DB_HOST || "localhost",
+    port: process.env.DB_PORT || 3306,
+    user: process.env.DB_USER || "root",
+    password: process.env.DB_PASSWORD || "1234",
+    database: process.env.DB_NAME || "closet",
+    ssl: {rejectUnauthorized: true},
     allowPublicKeyRetrieval:true
 });
 
@@ -65,6 +67,7 @@ app.post("/save", async function(req,res){
     res.json({message: "outfit SAVED."});
 });
 
-app.listen(3000, function() {
-    console.log("Open http://localhost:3000 in your browser");
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, function(){
+    console.log("Server running on port "+ PORT);
 });
